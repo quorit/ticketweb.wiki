@@ -44,7 +44,7 @@ The following specifies the function of the web server for each of the connectio
 | 7 | Serves static JSON data |
 | 8 | Serves static web page data |
 
-We can divide all operations in the system into two distinct categories:
+Ignoring the Microsoft Portal, we can divide all operations in the system into two distinct categories:
 
   * Back end
   * Front end
@@ -64,7 +64,7 @@ The auth system is a Python module that serves as the basis of a stand-alone web
 | Fetch RSA Public Key | HTTP | Application server |
 | Prune sessions | Invocation of module function by OS | OS |
 
-The operations intended for use by the browser will all be proxied by the web server. However, all of the HTTP operations have a URL path. In the case of the first three operations (*Request API token*, and *Delete session*), the URL paths are needed by the web server in order for it to proxy. We cannot say, at this point, what external URL paths will be presented to the browser, because those can vary depending on how each application server is designed. The URL path of the *Fetch RSA Public Key* operation is needed by the application servers.
+The operations intended for use by the browser will all be proxied by the web server. However, all of the HTTP operations have a URL path. In the case of the first three operations (*Request API token*, and *Delete session*), external URL paths (relative to a URL root path) are needed by the web server in order for it to proxy. The URL path of the *Fetch RSA Public Key* operation is needed by the application servers.
 
 Also, the port numbers which the token server and the different application servers will listen on are deployment decisions.
 
@@ -76,34 +76,22 @@ The following table lists the URL paths and the request types of the HTTP operat
 | Delete session | `/session/<application name>` | DELETE |
 | Fetch RSA public key | `/pubkeys/<application name>` | GET |
 
-### Login
-
-In production one now logs in using Azure login portal. When one goes to a web page associated with one of the apps, the front end of the app will ask the authentication server for an application token. If no token is received,the front end will save some security information in session storage, and redirect to the azure login portal, with it's URL given as the "redirect" parameter. When the user logs in, the portal redirects back to the originating page, with new security information, which is tested against the information in session storage, and is then used to acquire a JWT token from microsoft. The front end will then ask the authorization server for an authentication token again. Even though no session will be registered at this time, the JWT token will be used to establish one. (The authorization server will verify JWT token by fetching a public key from Microsoft.) From then on the existence of the session key will be used to establish both authentication and authorization.
-
-A mock portal is also available for use in development.
-
-| Step | Description | Component connection |
-| :--- | :--- | :--- |
-| A | Browser sends a login request to the session auth server. The login request is always a POST operation. The credentials are in the body of the request, in JSON form. | 3 |
-| B | Using a service account, the user distinguished name matching with the credentials is looked up using the Queen's AD LDAP database. | 1 |
-| C | The credentials are validated | 1 |
-| D | New session is created in the session DB, with a randomly-generated session ID | 2 |
-| E | Auth server responds with status code 200 and a session cookie (the value of which will be the session id) included in the response header | 3 |
-| F | Auth server responds with status code 401 | 3 |
-| G | Auth server responds with status code 400 | 3 |
-
 ### Request API token
 
-This operation begins with an HTTP GET request from the browser to the auth server. This will only succeed if the browser includes a valid session cookie in the request headers.
+This operation begins with an HTTP GET request from the browser to the auth server. This will only succeed under if either of the following conditions holds:
+
+* the browser includes a valid session cookie in the request headers.
+* The browser passes a valid JWT token as a paramater in the request. When the browser returns from the login portal, information in URL paramaters, as well as stored session data should be sufficient for the front end to retrieve a JWT token from Microsoft. The presence of one such JWT token is how a login session is initialized in the first place.
+
 
 | Step | Description | Component connection |
 | :--- | :--- | :--- |
 | A | Browser sends an API token request to the session auth server. | 3 |
-| B | Auth server acquires, from the session storage DB, the LDAP user distinguished name corresponding with the session id. | 2 |
-| C | Auth server generates a JWT token with the LDAP user distinguished name acquired in step B as its claim. The lifetime of the token will be approximately five minutes. | |
-| D | The session in the session storage DB is updated to have its expiry renewed (typically two weeks from present). | 2 |
-| E | The auth server sends an HTTP response back to the web browser with a renewed session cookie. The body is the JWT token. Status code 200. | 3 |
-| F | No body returned. Status code 401. | 3 |
+| B | Auth server generates an application JWT token with payload data from it's session storage for its claims. The lifetime of the token will be approximately five minutes. | |
+| C | If no session exists in the session storage DB, one is created. Otherwise, the session in the session storage DB is updated to have its expiry renewed (typically two weeks from present). | 2 |
+| D | The auth server sends an HTTP response back to the web browser with a new or renewed session cookie. The body is the JWT token. Status code 200. | 3 |
+| E | No body returned. Status code 401. Front end redirects to login portal | 10 |
+| F | Fetch signing key from Microsoft | 11 |
 
 ### Delete session
 
