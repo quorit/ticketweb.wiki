@@ -7,6 +7,11 @@ The ticket web system has two primary parts:
   * The set of applications
 
 The following is a diagram of how the parts interrelate.
+<img width="736" height="523" alt="System overview (1)" src="https://github.com/user-attachments/assets/f8e1b90e-66bb-4e46-8b42-48150d954f97" />
+
+
+
+
 
 The connections between the components in the diagram are of different types. The following table summarizes these types:
 
@@ -21,10 +26,12 @@ The connections between the components in the diagram are of different types. Th
 | 7 | HTTP |
 | 8 | HTTP |
 | 9 | Unspecified |
+| 10 | HTTP |
+| 11 | HTTP |
 
 The web server always does one of three things, depending on the connection between it and the web browser:
 
-  * Reverse proxies
+  * Reverse proxies the authentication server and the application servers
   * Serves static JSON data
   * Serves static web page data (i.e., HTML/CSS/Javascript)
 
@@ -48,17 +55,16 @@ A back end operation is an operation that is performed by either the auth system
 
 ### Auth System operations
 
-The auth system is a Python module that serves as the basis of a stand-alone web service. The auth system is capable of four HTTP operations and one operation which can be employed by the OS.
+The auth system is a Python module that serves as the basis of a stand-alone web service. The auth system is capable of three HTTP operations and one operation which can be employed by the OS.
 
 | Operation | Type | Intended employer |
 | :--- | :--- | :--- |
-| Login | HTTP | Web browser (through proxy) |
 | Request API token (i.e., a JWT token for use with the application server) | HTTP | Web browser (through proxy) |
 | Delete session | HTTP | Web browser (through proxy) |
 | Fetch RSA Public Key | HTTP | Application server |
 | Prune sessions | Invocation of module function by OS | OS |
 
-The operations intended for use by the browser will all be proxied by the web server. However, all of the HTTP operations have a URL path. In the case of the first three operations (*Login*, *Request API token*, and *Delete session*), the URL paths are needed by the web server in order for it to proxy. We cannot say, at this point, what external URL paths will be presented to the browser, because those can vary depending on how each application server is designed. The URL path of the *Fetch RSA Public Key* operation is needed by the application server.
+The operations intended for use by the browser will all be proxied by the web server. However, all of the HTTP operations have a URL path. In the case of the first three operations (*Request API token*, and *Delete session*), the URL paths are needed by the web server in order for it to proxy. We cannot say, at this point, what external URL paths will be presented to the browser, because those can vary depending on how each application server is designed. The URL path of the *Fetch RSA Public Key* operation is needed by the application servers.
 
 Also, the port numbers which the token server and the different application servers will listen on are deployment decisions.
 
@@ -66,14 +72,15 @@ The following table lists the URL paths and the request types of the HTTP operat
 
 | Operation | URL path | HTTP Request type |
 | :--- | :--- | :--- |
-| Login | `/sessions/<application name>` | POST |
-| Request API token | `/sessions/<application name>` | GET |
-| Delete session | `/sessions/<application name>` | DELETE |
+| Request API token | `/session/<application name>` | GET |
+| Delete session | `/session/<application name>` | DELETE |
 | Fetch RSA public key | `/pubkeys/<application name>` | GET |
 
 ### Login
 
-The login operation begins with an HTTP POST request from the browser to the authorization server, creates a session in the session DB, and returns a response with no body and a cookie with the session ID as its value.
+In production one now logs in using Azure login portal. When one goes to a web page associated with one of the apps, the front end of the app will ask the authentication server for an application token. If no token is received,the front end will save some security information in session storage, and redirect to the azure login portal, with it's URL given as the "redirect" parameter. When the user logs in, the portal redirects back to the originating page, with new security information, which is tested against the information in session storage, and is then used to acquire a JWT token from microsoft. The front end will then ask the authorization server for an authentication token again. Even though no session will be registered at this time, the JWT token will be used to establish one. (The authorization server will verify JWT token by fetching a public key from Microsoft.) From then on the existence of the session key will be used to establish both authentication and authorization.
+
+A mock portal is also available for use in development.
 
 | Step | Description | Component connection |
 | :--- | :--- | :--- |
