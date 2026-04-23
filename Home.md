@@ -76,7 +76,7 @@ The following table lists the URL paths and the request types of the HTTP operat
 | Delete session | `/session/<application name>` | DELETE |
 | Fetch RSA public key | `/pubkeys/<application name>` | GET |
 
-### Request API token
+## Request API token
 
 This operation begins with an HTTP GET request from the browser to the auth server. This will only succeed under if either of the following conditions holds:
 
@@ -93,7 +93,7 @@ This operation begins with an HTTP GET request from the browser to the auth serv
 | E | No body returned. Status code 401. Front end redirects to login portal | 10 |
 | F | Fetch signing key from Microsoft | 11 |
 
-### Delete session
+## Delete session
 
 | Step | Description | Component connection |
 | :--- | :--- | :--- |
@@ -101,7 +101,7 @@ This operation begins with an HTTP GET request from the browser to the auth serv
 | B | Delete all sessions matching the id of the value of the cookie in the request. | 2 |
 | C | Respond with status code 200. The response includes a blank session cookie with a past expiry date. | 3 |
 
-### Fetch RSA Public Key
+## Fetch RSA Public Key
 
 | Step | Description | Component connection |
 | :--- | :--- | :--- |
