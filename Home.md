@@ -2,7 +2,7 @@ The ticketweb is a system of interconnected components comprised by an authentic
 
 ## Design
 
-An overview of the design of the entire system can be found [here](something).
+An overview of the design of the entire system can be found [here](Ticketweb System Design).
 
 ## Ticketweb development environment
 
