@@ -1,8 +1,6 @@
-====== Ticketweb design, development, and deployment ======
-
 The ticketweb is a system of interconnected components comprised by an authentication system and multiple applications.
 
-===== Design =====
+# Design
 
 An overview of the design of the entire system can be found [[it:internal:ticketweb:overview|here]].
 
