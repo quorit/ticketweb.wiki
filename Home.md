@@ -7,6 +7,7 @@ The ticket web system has two primary parts:
   * The set of applications
 
 The following is a diagram of how the parts interrelate.
+
 <img width="736" height="523" alt="System overview (1)" src="https://github.com/user-attachments/assets/f8e1b90e-66bb-4e46-8b42-48150d954f97" />
 
 
@@ -61,7 +62,7 @@ The auth system is a Python module that serves as the basis of a stand-alone web
 | :--- | :--- | :--- |
 | Request API token (i.e., a JWT token for use with the application server) | HTTP | Web browser (through proxy) |
 | Delete session | HTTP | Web browser (through proxy) |
-| Fetch RSA Public Key | HTTP | Application server |
+| Fetch Application Token Signing Key Key | HTTP | Application server |
 | Prune sessions | Invocation of module function by OS | OS |
 
 The operations intended for use by the browser will all be proxied by the web server. However, all of the HTTP operations have a URL path. In the case of the first three operations (*Request API token*, and *Delete session*), external URL paths (relative to a URL root path) are needed by the web server in order for it to proxy. The URL path of the *Fetch RSA Public Key* operation is needed by the application servers.
@@ -83,30 +84,43 @@ This operation begins with an HTTP GET request from the browser to the auth serv
 * the browser includes a valid session cookie in the request headers.
 * The browser passes a valid JWT token as a paramater in the request. When the browser returns from the login portal, information in URL paramaters, as well as stored session data should be sufficient for the front end to retrieve a JWT token from Microsoft. The presence of one such JWT token is how a login session is initialized in the first place.
 
+<img width="611" height="751" alt="App_token_request drawio" src="https://github.com/user-attachments/assets/ff287b99-613a-45e3-8c89-87033595308f" />
+
 
 | Step | Description | Component connection |
 | :--- | :--- | :--- |
 | A | Browser sends an API token request to the session auth server. | 3 |
-| B | Auth server generates an application JWT token with payload data from it's session storage for its claims. The lifetime of the token will be approximately five minutes. | |
-| C | If no session exists in the session storage DB, one is created. Otherwise, the session in the session storage DB is updated to have its expiry renewed (typically two weeks from present). | 2 |
-| D | The auth server sends an HTTP response back to the web browser with a new or renewed session cookie. The body is the JWT token. Status code 200. | 3 |
-| E | No body returned. Status code 401. Front end redirects to login portal | 10 |
+| B | The session in the session storage DB is updated to have its expiry renewed (typically two weeks from present). | 2 |
+| C | Auth server generates an application JWT token with payload data from it's session storage for its claims. The lifetime of the token will be approximately five minutes. | 2 |
+| D | The auth server sends an HTTP response back to the web browser with a new or renewed session cookie. The body is a new JWT application token. Status code 200. | 3 |
+| E | No body returned. Status code 401. Front end is expected to redirect to login portal | 10 |
 | F | Fetch signing key from Microsoft | 11 |
+| G | New session data is created in the session DB. Session data is based on the payload of the JWT token in the URL. | 2 |
 
 #### Delete session
+
+<img width="406" height="286" alt="delete drawio" src="https://github.com/user-attachments/assets/3fe3e891-8aeb-4be6-8e21-c63e40f19478" />
 
 | Step | Description | Component connection |
 | :--- | :--- | :--- |
 | A | Auth server receives session delete request in the form of an HTTP DELETE request. | 3 |
 | B | Delete all sessions matching the id of the value of the cookie in the request. | 2 |
-| C | Respond with status code 200. The response includes a blank session cookie with a past expiry date. | 3 |
+| C | Respond with status code 200. The response includes a blank session cookie with a past expiry date. Browser is expected to redirect to login portal. | 3 |
 
-#### Fetch RSA Public Key
+#### Fetch Application Token Signing Key
+
+<img width="146" height="200" alt="fetch_pub_key" src="https://github.com/user-attachments/assets/d40e10d9-3abf-4331-9f33-8178ec415f2d" />
+
 
 | Step | Description | Component connection |
 | :--- | :--- | :--- |
 | A | Application server sends GET request for public key | 4 |
 | B | Token server responds with the requested public key as the response body. Status code 200. | 4 |
+
+
+
+
+
 
 ### Prune sessions
 
@@ -123,6 +137,9 @@ If using a virtual environment:
 ```
 
 ### The application Server operation pattern
+
+<img width="687" height="494" alt="app_server_request" src="https://github.com/user-attachments/assets/a6e29296-f91d-4d5d-8242-4746007dee54" />
+
 
 | Step | Description | Component connection | Auth Server Operation |
 | :--- | :--- | :--- | :--- |
