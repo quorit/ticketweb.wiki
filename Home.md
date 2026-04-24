@@ -157,25 +157,31 @@ If using a virtual environment:
 
 ### Basic usage pattern
 
+<img width="649" height="874" alt="frontend_usual_ops" src="https://github.com/user-attachments/assets/db8fd025-c017-499b-b915-a73d2a60845f" />
+
+
 | Step | Description | Component connection | Back end Operation |
 | :--- | :--- | :--- | :--- |
 | A | User navigates to web page | | |
 | B | Browser fetches front end app | 8 | |
 | C | Front end app fetches shared static data. | 7 | |
 | D | Application token request occurs via page-routing system. | 3 | Request API token |
-| E | Session application data loaded from app server using token. | 5 | Application server pattern |
+| E | Session application data loaded from app server using token payload. | 5 | Application server pattern |
 | F | Front end app routes to intended page | | |
 | G | User initiates an action (e.g., submit form). | | |
 | H | API token request occurs (session renewal). | 3 | Request API token |
 | I | Application server request made for operation. | 5 | Application server pattern |
 | J | Application server response is handled (e.g., display ticket number). | | |
 | K | Error from application server handled appropriately. | | |
-| L | App re-routes to login page (if unauthorized). | | |
+| L | App re-routes to Microsoft login portal (if unauthorized). | | |
 | M | User fills out credentials and clicks "log in". | | |
-| N | Login request sent to auth server. | 3 | Login |
+| N | Login portal redirects to application front end. | 3 | Login |
 | O | Error message displayed on login page. | | |
 
 ### Logout pattern
+
+<img width="146" height="452" alt="logout" src="https://github.com/user-attachments/assets/308b95d0-e59a-4ae5-81dc-0337385966c3" />
+
 
 | Step | Description | Component connection | Back end Operation |
 | :--- | :--- | :--- | :--- |
