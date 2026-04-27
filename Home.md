@@ -42,9 +42,17 @@ To set up the repo dir follow these steps:
     git clone git@github.com:quorit/ticketweb.git
     ```
 
+#### Setting up the Python virtual environment
+
+To set up the Python virtual environment follow these steps:
+  * Make sure that the directory for the python virtual environment exists.
+    ```
+    mkdir "TICKETWEB_DEVEL_VENV_ROOT
+    ```
+  * Decide if you want to use _pyenv_ with your virtual environment. You can use _pyenv_ to fix the version of python inside your virtual environment. If you do this, your you will insulate your development environment against certain system upgrades (i.e. system upgrades that upgrade the system version of python). However it may be to your benefit not to do this, because the system version of Python will always be very up to date, and by *not* using _pyenv_ you will force yourself to always work with an up to date version of python when developing. How to set up and use _pyenv_ is outside the scope of this document.
 
 
-
+  
 
 
 To develop any of the ticketweb components it is recommended that all non-db components be developed within a single user directory. You can call name it anything you want and put it anywhere in your home directory. After you have created the directory follow these steps:
