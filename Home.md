@@ -12,6 +12,41 @@ The development environment can be on a remote computer (desktop or server), or 
 
 ### Development directory setup
 
+Three directores are needed for development of ticketweb components:
+  1. The GitHub ticketweb repo dir
+  2. The python virtual environment directory
+  3. The build root.
+
+#### Setting up the environment variables
+
+Two environment variables should be set as follows:
+
+| Directory | Environment variables
+| -- | -- |
+| Python virtual environment dir | TICKETWEB_DEVEL_VENV_ ROOT |
+| Ticketweb repo dir | TICKETWEB_REPO_ROOT |
+
+You will probably want to set them in your $HOME/.bashrc file. Make sure that the environment variables are set before continuing. You can start a new terminal to do that.
+
+
+#### Setting up the repo dir
+
+To set up the repo dir follow these steps:
+
+  * Make sure that the repo dir exists.
+    ```
+    mkdir "$TICKETWEB_REPO_ROOT"
+    ```
+  * Clone the ticketweb repo into the directory.
+    ```
+    git clone git@github.com:quorit/ticketweb.git
+    ```
+
+
+
+
+
+
 To develop any of the ticketweb components it is recommended that all non-db components be developed within a single user directory. You can call name it anything you want and put it anywhere in your home directory. After you have created the directory follow these steps:
 
 * Edit your `.bashrc` file to set the environment variable `TICKETWEB_DEVEL` as the path of your new directory. For example the following lines could be added:
