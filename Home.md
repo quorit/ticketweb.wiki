@@ -60,7 +60,8 @@ To set up the Python virtual environment follow these steps:
   * Create the .env file in the root of your python virtual environment. This file should set the following two environment variables:
      1. BUILD_ROOT
      2. BUILD_ID
-    _BUILD_ROOT_ refers to your build root directory. This directory is where configuration files are placed. In production mode it also has directories where built front end modules are placed. _BUILD_ID_ is a unique identifier associated with the virtual environment. Refer to the following example to see how to construct the .env file.
+
+  _BUILD_ROOT_ refers to your build root directory. This directory is where configuration files are placed. In production mode it also has directories where built front end modules are placed. _BUILD_ID_ is a unique identifier associated with the virtual environment. Refer to the following example to see how to construct the .env file.
 
        ```
        # ==============================================================================
