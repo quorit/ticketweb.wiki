@@ -106,7 +106,7 @@ ticketweb-devel-install-pymod-authsystem
 ```bash
 ticketweb-authsystem-install
 ```
-### Edit the configuration file, _<build root path>/config.json5_
+### Edit the configuration file, _\<build root path\>/config.json5_
 
 The file has instructions inside of it.
 
