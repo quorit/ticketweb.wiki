@@ -74,29 +74,6 @@ To set up the Python virtual environment follow these steps:
     ```bash
     mkdir <path to your build root directory>
     ```
-## Auth system deployment
-
-To develop any of the ticketweb components it is recommended that all non-db components be developed within a single user directory. You can call name it anything you want and put it anywhere in your home directory. After you have created the directory follow these steps:
-
-* Edit your `.bashrc` file to set the environment variable `TICKETWEB_DEVEL` as the path of your new directory. For example the following lines could be added:
-
-    ```bash
-    TICKETWEB_DEVEL="$HOME/ticketweb-devel"
-    export TICKETWEB_DEVEL
-    ```
-    We don't actually need to do this. It's really only for the purpose of keeping these instructions simple.
-* After you have done this, in all of the open terminals that you plan on doing RT doing development work in, reload `.bashrc` with the following command:
-    ```bash
-    source ~/.bashrc
-    ```
-* Create the `"$TICKETWEB_DEVEL"/git-repos` subdirectory:
-    ```bash
-    mkdir --parents "$TICKETWEB_DEVEL"/git-repos
-    ```
-* Create the `"$TICKETWEB_DEVEL"/python-venv` subdirectory and make it a python virtual environment:
-    ```bash
-    python -m venv "$TICKETWEB_DEVEL"/python-venv
-    ```
 ## Devel script installation
 
 You can create links to the devel scripts in $HOME/.local/bin by running the following command
@@ -105,7 +82,14 @@ You can create links to the devel scripts in $HOME/.local/bin by running the fol
 bash "$TICKETWEB_REPO_ROOT/devel/install-scripts"
 ```
 
+## DB Creation
 
+You should have a dedicated postgresql database available for ticketweb development purposes. It can be on the same system you are developing on, or entirely on some completely different system. On which ever system it is you can run a command like this:
+
+```bash
+sudo -u postgres createdb <db_name>
+
+where _<db_name>_ should be some name like _ticketweb_devel_db_.
 
 ## Authsystem deployment
 
@@ -122,10 +106,27 @@ ticketweb-devel-install-pymod-authsystem
 ```bash
 ticketweb-authsystem-install
 ```
+### Edit the configuration file, _<build root path>/config.json5_
 
-### Edit the following configuration files.
-1. 
-2.
+The file has instructions inside of it.
+
+### Create the database schema installer.
+
+```
+$TICKETWEB_DEVEL_VENV_ROOT/ticketweb-authsystem-mk-db-installer > /tmp/authsystem-installer.sh
+```
+
+After running this you will have created the script called _/tmp/authsystem-db-schema-installer.sh_. 
+
+### Run the schema installer
+
+You have to run this script on whichever system your db resides. If it's on a remote system, you will have to copy it over first. If it's on the same system as your development environment, the command will then be as follows:
+
+```bash
+bash /tmp/authsystem-db-schema-installer.sh <db_name>
+```
+
+
  
 
 
