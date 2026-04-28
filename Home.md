@@ -124,7 +124,7 @@ You have to run this script on whichever system your db resides. If it's on a re
 bash /tmp/authsystem-db-schema-installer.sh <db_name>
 ```
 
-### Edit the configuration file, _\<build root path\>/config.json5_
+### Edit the front and back end configuration files, _\<build root path\>/etc/loginportal/config.json5_
 
 The file has instructions inside of it.
 
@@ -146,9 +146,27 @@ ticketweb-devel-authsystem-prunesessions-job
 
 ## Installing the mock portal
 
-A mock login portal is available for use with development, but you can develop with the Microsoft portal too, if you don't mind the hassle of setting it up only for that purpose. Even though the mock portal is only meant to be used in development mode, it can be installed either in development or production mode. Paradoxically, it may make more sense to install it in production mode even if it's only being used for development purposes. This is because you likely won't be developing the mock portal. Instead you will just be using it as a utility. Instructions on how to install it in production mode are provided elsewhere in this wiki.
+A mock login portal is available for use with development, but you can develop with the Microsoft portal too, if you don't mind the hassle of setting it up only for that purpose. Even though the mock portal is only meant to be used in development mode, it can be installed either in development or production mode. Paradoxically, it may make more sense to install it in production mode even if it's only being used for development purposes. This is because you likely won't be developing the mock portal. Instead you will just be using it as a utility. 
 
-This section of the wiki tells you how to install it in development mode.
+Instructions on how to install it in production mode are provided elsewhere in this wiki. This section of the wiki tells you how to install it in development mode.
+
+### install the python module
+
+```bash
+ticketweb-devel-install-pymod-loginportal
+```
+
+### Run the loginportal installer
+
+```bash
+ticketweb-loginportal-install
+```
+
+### Edit the configuration file, _\<build root path\>/etc/authsystem/config.json5_
+
+The file has instructions inside of it.
+
+
 
 * Install the auth system from the 
 
