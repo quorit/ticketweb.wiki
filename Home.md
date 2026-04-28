@@ -106,9 +106,7 @@ ticketweb-devel-install-pymod-authsystem
 ```bash
 ticketweb-authsystem-install
 ```
-### Edit the configuration file, _\<build root path\>/config.json5_
 
-The file has instructions inside of it.
 
 ### Create the database schema installer.
 
@@ -126,13 +124,31 @@ You have to run this script on whichever system your db resides. If it's on a re
 bash /tmp/authsystem-db-schema-installer.sh <db_name>
 ```
 
+### Edit the configuration file, _\<build root path\>/config.json5_
 
- 
+The file has instructions inside of it.
 
+### Run the server in development mode
 
+First open a new terminal window, and then inside the new window run the following command
 
+```bash
+ticketweb-devel-authsystem-api-serve
+```
 
+### Run the prune sessions log-monitoring script:
 
+To do this you should first open a new terminal. In the new terminal run this command:
+
+```
+ticketweb-devel-authsystem-prunesessions-job
+```
+
+## Installing the mock portal
+
+A mock login portal is available for use with development, but you can develop with the Microsoft portal too, if you don't mind the hassle of setting it up only for that purpose. Even though the mock portal is only meant to be used in development mode, it can be installed either in development or production mode. Paradoxically, it may make more sense to install it in production mode even if it's only being used for development purposes. This is because you likely won't be developing the mock portal. Instead you will just be using it as a utility. Instructions on how to install it in production mode are provided elsewhere in this wiki.
+
+This section of the wiki tells you how to install it in development mode.
 
 * Install the auth system from the 
 
