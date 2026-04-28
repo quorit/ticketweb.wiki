@@ -74,9 +74,12 @@ To set up the Python virtual environment follow these steps:
     ```bash
     mkdir <path to your build root directory>
     ```
+## Auth system deployment
+
 To develop any of the ticketweb components it is recommended that all non-db components be developed within a single user directory. You can call name it anything you want and put it anywhere in your home directory. After you have created the directory follow these steps:
 
 * Edit your `.bashrc` file to set the environment variable `TICKETWEB_DEVEL` as the path of your new directory. For example the following lines could be added:
+
     ```bash
     TICKETWEB_DEVEL="$HOME/ticketweb-devel"
     export TICKETWEB_DEVEL
@@ -94,8 +97,43 @@ To develop any of the ticketweb components it is recommended that all non-db com
     ```bash
     python -m venv "$TICKETWEB_DEVEL"/python-venv
     ```
+## Devel script installation
+
+You can create links to the devel scripts in $HOME/.local/bin by running the following command
+
+```bash
+bash "$TICKETWEB_REPO_ROOT/devel/install-scripts"
+```
+
+
 
 ## Authsystem deployment
+
+To deploy the auth system for development purposes, you can follow these steps:
+
+### install the python module
+
+```bash
+ticketweb-devel-install-pymod-authsystem
+```
+
+### Run the auth system installer
+
+```bash
+ticketweb-authsystem-install
+```
+
+### Edit the following configuration files.
+1. 
+2.
+ 
+
+
+
+
+
+
+* Install the auth system from the 
 
 Instructions on how to deploy the authsystem for development in the `"$TICKETWEB_DEVEL"/python-venv` virtual environment can be found [here](it:internal:ticketweb:auth_system:development).
 
