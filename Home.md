@@ -4,13 +4,18 @@ The ticketweb is a system of interconnected components comprised by an authentic
 
 An overview of the design of the entire system can be found [here](Ticketweb-System-Design).
 
-## Ticketweb development environment
+
+## Installation
 
 Unfortunately this software can only be developed and deployed on Linux now, and, although it wouldn't be absolutely impossible to use Windows for the purpose, the work involved would be too great, because the software now depends on Linux installation scripts and systemd unit files.
 
-The development environment can be on a remote computer (desktop or server), or it can be on a local desktop PC that you are logged into. In any case you will want a single development environment to work with, so if you use different desktops at different times, you can either designate one of them as your development machine, or make use of a server. If developing remotely, you will need to have ssh access to the development machine. On the development machine it's a good idea to have root privileges too, because generally only the root user can configure postgresql and create new databases.
+You can install any component in either development or production mode. If you are going to install any component in development mode, you must first set up the development environment.
 
-### Development directory setup
+### Setting up the ticketweb development environment
+
+
+
+The development environment can be on a remote computer (desktop or server), or it can be on a local desktop PC that you are logged into. In any case you will want a single development environment to work with, so if you use different desktops at different times, you can either designate one of them as your development machine, or make use of a server. If developing remotely, you will need to have ssh access to the development machine. On the development machine it's a good idea to have root privileges too, because generally only the root user can configure Postgresql and create new databases.
 
 Three directores are needed for development of ticketweb components:
   1. The GitHub ticketweb repo dir
@@ -90,6 +95,16 @@ You should have a dedicated postgresql database available for ticketweb developm
 sudo -u postgres createdb <db_name>
 
 where _<db_name>_ should be some name like _ticketweb_devel_db_.
+
+## Component installation
+
+The following is a list of links to pages with instructions for installing each of the components:
+
+ * Auth system
+ * Mock login portal (for use with development)
+ * Applications
+
+
 
 ## Authsystem deployment
 
