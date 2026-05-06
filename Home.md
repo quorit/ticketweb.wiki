@@ -13,13 +13,13 @@ You can install any component in either development or production mode. If you a
 
 ### Setting up the ticketweb development environment
 
-If you are installing any of the components for development purposes, you will want to set up the development environment. Instructions on how do that are [here](Setting-up-the-development-environment)
+If you are installing any of the components for development purposes, you will want to set up the development environment. Instructions on how do that are [here](Setting-up-the-development-environment).
 
 ## Component installation
 
 The following is a list of links to pages with instructions for installing each of the components:
 
- * Auth system
+ * [Auth system](Auth-System-Deployment)
  * Mock login portal (for use with development)
  * Applications
 
