@@ -1,5 +1,10 @@
 To deploy the auth system for development purposes, you can follow these steps:
 
+### Prepare the development environment
+
+If haven't done so already, make sure that the development environment is prepared. Instructions on how to do that are [here]
+
+
 ### install the python module
 
 ```bash
@@ -31,7 +36,7 @@ bash /tmp/authsystem-db-schema-installer.sh <db_name>
 
 ### Edit the front and back end configuration files, _\<build root path\>/etc/loginportal/config.json5_
 
-The file each have instructions inside of it.
+The files each have instructions inside of it.
 
 ### Run the server in development mode
 
