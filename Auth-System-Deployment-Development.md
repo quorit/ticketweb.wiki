@@ -1,0 +1,50 @@
+To deploy the auth system for development purposes, you can follow these steps:
+
+### install the python module
+
+```bash
+ticketweb-devel-install-pymod-authsystem
+```
+
+### Run the auth system installer
+
+```bash
+ticketweb-authsystem-install
+```
+
+
+### Create the database schema installer.
+
+```
+$TICKETWEB_DEVEL_VENV_ROOT/ticketweb-authsystem-mk-db-installer > /tmp/authsystem-installer.sh
+```
+
+After running this you will have created the script called _/tmp/authsystem-db-schema-installer.sh_. 
+
+### Run the schema installer
+
+You have to run this script on whichever system your db resides. If it's on a remote system, you will have to copy it over first. If it's on the same system as your development environment, the command will then be as follows:
+
+```bash
+bash /tmp/authsystem-db-schema-installer.sh <db_name>
+```
+
+### Edit the front and back end configuration files, _\<build root path\>/etc/loginportal/config.json5_
+
+The file has instructions inside of it.
+
+### Run the server in development mode
+
+First open a new terminal window, and then inside the new window run the following command
+
+```bash
+ticketweb-devel-authsystem-api-serve
+```
+
+### Run the prune sessions log-monitoring script:
+
+To do this you should first open a new terminal. In the new terminal run this command:
+
+```
+ticketweb-devel-authsystem-prunesessions-job
+```
