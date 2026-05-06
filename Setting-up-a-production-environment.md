@@ -1,5 +1,3 @@
-
-
 ## Elevate yourself to the root user
 
 ```bash
@@ -7,24 +5,8 @@ sudo -s
 ```
 ## Install pyenv
 
-You have to install pyenv if it is not already installed. Instructions on how to do so are [here](Installing-pyenv-for-production) 
+If you haven't done so already, install pyenv. Instructions on how to do so are [here](Installing-pyenv-for-production) 
 
-To install pyenv, follow these steps:
-
-  * Choose an appropriate directory and make sure that exists, such as _opt/pyenv_
-
-    ```bash
-    mkdir -p <penv_root>
-    ```
-  * Copy over the files from git
-    ```bash
-    git clone https://github.com/pyenv/pyenv.git <penv_root>
-    ```
-  * Choose a version of Python that you want to work with and install it. For the time being 3.14.3 will work.
-
-    ```bash
-    PYENV_ROOT=<penv_rooot> <penv_root>/bin/pyenv install 3.14.3
-    ```
 ## Create a Python virtual environment
 
 To create the Python virtual envi
@@ -32,9 +14,7 @@ To create the Python virtual envi
 
  Ensure that the needed libraries are installed, if they aren't already
 
-```bash
-sudo dnf install git gcc make zlib-devel bzip2-devel readline-devel sqlite-devel openssl-devel tk-devel libffi-devel xz-devel libuuid-devel gdbm-devel libnsl2-devel
-```
+
 
 
 
