@@ -74,11 +74,3 @@ You can create links to the devel scripts in $HOME/.local/bin by running the fol
 bash "$TICKETWEB_REPO_ROOT/devel/install-scripts"
 ```
 
-## DB Creation
-
-You should have a dedicated postgresql database available for ticketweb development purposes. It can be on the same system you are developing on, or entirely on some completely different system. On which ever system it is you can run a command like this:
-
-```bash
-sudo -u postgres createdb <db_name>
-
-where _<db_name>_ should be some name like _ticketweb_devel_db_.
