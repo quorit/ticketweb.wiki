@@ -7,7 +7,7 @@ sudo -s
 ```
 ## Install pyenv
 
-You have to install pyenv if it is not already installed.
+You have to install pyenv if it is not already installed. Instructions on how to do so are [here](Installing-pyenv-for-production) 
 
 To install pyenv, follow these steps:
 
