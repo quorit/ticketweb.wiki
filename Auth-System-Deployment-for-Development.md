@@ -31,7 +31,7 @@ bash /tmp/authsystem-db-schema-installer.sh <db_name>
 
 ### Edit the front and back end configuration files, _\<build root path\>/etc/loginportal/config.json5_
 
-The file has instructions inside of it.
+The file each have instructions inside of it.
 
 ### Run the server in development mode
 
