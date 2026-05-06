@@ -17,4 +17,7 @@ To install pyenv for production, follow these steps:
   * Choose a version of Python that you want to work with and install it. For the time being 3.14.3 will work.
 
     ```bash
-    PYENV_ROOT=<penv_rooot> sudo <penv_root>/bin/pyenv install 3.14.3
+    PYENV_ROOT=<penv_root> sudo <penv_root>/bin/pyenv install 3.14.3
+    ```
+
+    Note that the above installation is fully self-contained inside of <penv_root>
