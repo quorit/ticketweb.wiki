@@ -1,4 +1,9 @@
 To install pyenv for production, follow these steps:
+  * Ensure that the needed dependencies are installed, if they aren't already.
+    ```bash
+    sudo dnf install git gcc make zlib-devel bzip2-devel readline-devel sqlite-devel openssl-devel tk-devel libffi-devel xz-devel libuuid-devel gdbm-devel libnsl2-devel
+    ```
+
 
   * Choose an appropriate directory and make sure that exists, such as _opt/pyenv_
 
