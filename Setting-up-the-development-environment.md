@@ -80,4 +80,4 @@ You should have a dedicated postgresql database available for ticketweb developm
 ```bash
 sudo -u postgres createdb <db_name>
 
-where _<db_name>_ should be some name like _ticketweb_devel_db_.
+where _<db_name>_ should be tied to the build id you have chosen for your Python virtual environment.
