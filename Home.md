@@ -11,9 +11,11 @@ Unfortunately this software can only be developed and deployed on Linux now, and
 
 You can install any component in either development or production mode. If you are going to install any component in development mode, you must first set up the development environment.
 
-### Setting up the ticketweb development environment
+### Setting up Ticketweb deployment environments
 
-If you are installing any of the components for development purposes, you will want to set up the development environment. Instructions on how do that are [here](Setting-up-the-development-environment).
+If you are installing any of the components for development purposes, you will want to set up a single unified development environment. Instructions on how do that are [here](Setting-up-the-development-environment).
+
+When deploying in production mode, you may wish to have multiple environments. For instance, you might want a preview and a "true" production environment. Each component can, theoretically, be placed in a different environment, and the different environments can be on different systems. How to set up one such environment is described [here](Setting-up-a-production-environment).
 
 ## Component installation
 
