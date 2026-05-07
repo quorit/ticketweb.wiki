@@ -5,36 +5,19 @@ sudo -s
 ```
 ## Install pyenv
 
-If you haven't done so already, install pyenv. Instructions on how to do so are [here](Installing-pyenv-for-production) 
-
-## Create a Python virtual environment
-
-To create the Python virtual envi
-
-
- Ensure that the needed libraries are installed, if they aren't already
-
-
-
-
-
+If you haven't done so already, install pyenv. Instructions on how to do so are [here](Installing-pyenv-for-production).
 
 ## Setting up the Python virtual environment
-
-
-
 
 To set up the Python virtual environment follow these steps:
   * Choose a path for your python virtual environment. Normally this will be some subdirectory of _opt_
   * Make sure that the directory for the python virtual environment exists.
     ```bash
-    mkdir <venv
+    mkdir <venv_root>
     ```
-  * Decide if you want to use _pyenv_ with your virtual environment. You can use _pyenv_ to fix the version of python inside your virtual environment. If you do this, your you will insulate your development environment against certain system upgrades (i.e. system upgrades that upgrade the system version of python). However it may be to your benefit not to do this, because the system version of Python will always be very up to date, and by *not* using _pyenv_ you will force you to always work with an up to date version of python when developing. How to set up and use _pyenv_ is outside the scope of this document.
-
-  * Create the python virtual environment
+  * Create the python virtual environment using the Python version of your choice
   ```bash
-  python -m venv "$TICKETWEB_DEVEL_VENV_ROOT"
+  PENV_ROOT=<pyenv_root>/versions/<python_version>/bin/python -m venv <venv_root>
   ```
   Note that this command may be slightly different if you are using _pyenv_ because, in that case, you will have to have some way of selecting which python version you will be using with the virtual environment.
   
