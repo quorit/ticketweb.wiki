@@ -40,10 +40,10 @@ To set up the Python virtual environment follow these steps:
 
 ## DB Creation
 
-If you plan on installing the auth system component in the virtual environment, then you should have a dedicated postgresql database available for use with that component. It can be on the same system you are developing on, or entirely on some completely different system. On which ever system it is, to create the db, you can run a command like this:
+If you plan on installing the auth system component in the virtual environment, then you should have a dedicated postgresql database available. It can be on the same system you are developing on, or entirely on some completely different system. On which ever system it is, to create the db, you can run a command like this:
 
 ```bash
 sudo -u postgres createdb <db_name>
 
-where _<db_name>_ should be tied to the build id you have chosen for your Python virtual environment. In the future other components installed in the virtual environment may require the use of the db too.
+where _<db_name>_ should be tied to the build id you have chosen for your Python virtual environment. In the future other components (besides the auth system) installed in the virtual environment may require the use of the same db too.
 
