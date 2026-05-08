@@ -11,10 +11,13 @@ cd /tmp
 wget https://github.com/quorit/ticketweb/releases/download/<version_code>/ticketweb_authsystem_server_waltonm-0.0.1-py3-none-any.whl
 ```
 
+### Promote yourself to the root user
+```bash
+sudo -s
+```
 
+### install the python module in the Python virtual environment you created earlier
 
-
-### install the python module
 
 
 
