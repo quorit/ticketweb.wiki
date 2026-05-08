@@ -1,11 +1,21 @@
 To deploy the auth system for development purposes, you can follow these steps:
 
-### Prepare the development environment
+### Prepare a production environment
 
-If haven't done so already, make sure that the development environment is prepared. Instructions on how to do that are [here](Setting-up-a-production-environment)
+If you haven't done so already, make sure that a production environment is prepared. Instructions on how to do that are [here](Setting-up-a-production-environment)
+
+### Fetch the python wheel from git hub
+
+```bash
+wget https://github.com/quorit/ticketweb/releases/download/<version_code>/ticketweb_authsystem_server_waltonm-0.0.1-py3-none-any.whl
+```
+
+
 
 
 ### install the python module
+
+
 
 ```bash
 ticketweb-devel-install-pymod-authsystem
