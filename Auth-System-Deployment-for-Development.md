@@ -1,8 +1,8 @@
 To deploy the auth system for development purposes, you can follow these steps:
 
 ### Prepare the development environment
-
-If haven't done so already, make sure that the development environment is prepared. Instructions on how to do that are [here]
+Setting-up-the-development-environment
+If haven't done so already, make sure that the development environment is prepared. Instructions on how to do that are [here](Setting-up-the-development-environment)
 
 
 ### install the python module
