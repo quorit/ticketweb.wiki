@@ -34,9 +34,9 @@ You have to run this script on whichever system your db resides. If it's on a re
 bash /tmp/authsystem-db-schema-installer.sh <db_name>
 ```
 
-### Edit the front and back end configuration files, _\<build root path\>/etc/loginportal/config.json5_
+### Edit the configuration file, _\<build root path\>/etc/loginportal/config.json5_
 
-The files each have instructions inside of it.
+The file has instructions inside of it.
 
 ### Run the server in development mode
 
