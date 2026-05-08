@@ -7,6 +7,7 @@ If you haven't done so already, make sure that a production environment is prepa
 ### Fetch the python wheel from git hub
 
 ```bash
+cd /tmp
 wget https://github.com/quorit/ticketweb/releases/download/<version_code>/ticketweb_authsystem_server_waltonm-0.0.1-py3-none-any.whl
 ```
 
