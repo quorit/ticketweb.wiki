@@ -8,22 +8,46 @@ If you haven't done so already, make sure that a production environment is prepa
 
 ```bash
 cd /tmp
-wget https://github.com/quorit/ticketweb/releases/download/<version_code>/ticketweb_authsystem_server_waltonm-0.0.1-py3-none-any.whl
+wget https://github.com/quorit/ticketweb/releases/download/<version_code>/ticketweb_authsystem_server_waltonm-<version_code>-py3-none-any.whl
 ```
 
 ### Promote yourself to the root user
 ```bash
 sudo -s
 ```
+### Activate the virtual environment you will be using
+
+```bash
+source <venv_root>/bin/activate
+```
+
+### install the python dependencies
+```bash
+pip install cryptography
+pip install falcon
+pip install gunicorn
+pip install json5
+pip install pschopg2
+pip install pyjson5
+pip install pyJWT
+pip install requests
+pip install requests-toolbelt
+
 
 ### install the python module in the Python virtual environment you created earlier
 
-
-
+pip install /tmp/ticketweb_authsystem_server_waltonm-<version_code>-py3-none-any.whl
 
 ```bash
 ticketweb-devel-install-pymod-authsystem
 ```
+
+### Activate the virtual environment.
+
+```
+source <venv_root>/bin/activate
+
+
 
 ### Run the auth system installer
 
@@ -48,9 +72,9 @@ You have to run this script on whichever system your db resides. If it's on a re
 bash /tmp/authsystem-db-schema-installer.sh <db_name>
 ```
 
-### Edit the front and back end configuration files, _\<build root path\>/etc/loginportal/config.json5_
+### Edit the front and back end configuration file, _\<build root path\>/etc/loginportal/config.json5_
 
-The files each have instructions inside of it.
+The file has instructions inside of it.
 
 ### Run the server in development mode
 
