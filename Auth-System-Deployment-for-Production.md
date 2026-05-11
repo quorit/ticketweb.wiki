@@ -42,12 +42,6 @@ pip install /tmp/ticketweb_authsystem_server_waltonm-<version_code>-py3-none-any
 ticketweb-devel-install-pymod-authsystem
 ```
 
-### Activate the virtual environment.
-
-```
-source <venv_root>/bin/activate
-```
-
 ### Run the auth system installer
 
 ```bash
