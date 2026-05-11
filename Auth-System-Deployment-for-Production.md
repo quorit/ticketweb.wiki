@@ -55,11 +55,6 @@ ticketweb-authsystem-install
 ticketweb-authsystem-mk-db-installer > /tmp/authsystem-installer.sh
 ```
 
-### Deactivate the virtual environent
-
-```bash
-deactivate
-```
 
 After running this you will have created the script called _/tmp/authsystem-db-schema-installer.sh_. 
 
@@ -95,3 +90,18 @@ systemctl enable ticketweb-authsystem-prunesessions@<build_id>.timer
 systemctl start ticketweb-authsystem-server@<build_id>.service
 ```
 
+### Modify your web server configuration
+
+   1. Generage the example fragment
+      ```bash
+      ticketweb-authsystem-gen-apache-config-fragment
+      ```
+   2. Examine the fragment and use it as a guide for modifying your apache configuration.
+
+Note that although httpd servers besides Apache can be used, there are no scripts available to generate configuration settings for them at present. If you want to use another server besides Apache, you will have to translate. 
+
+### Restart your web server
+
+```bash
+systemctl restart httpd
+```
