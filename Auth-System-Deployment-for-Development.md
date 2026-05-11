@@ -11,22 +11,32 @@ If haven't done so already, make sure that the development environment is prepar
 ticketweb-devel-install-pymod-authsystem
 ```
 
+### Activate the virtual environment
+
+source "TICKETWEB_DEVEL_VENV_ROOT/bin/activate"
+
 ### Run the auth system installer
 
 ```bash
 ticketweb-authsystem-install
 ```
 
-
 ### Create the database schema installer.
 
 ```
-$TICKETWEB_DEVEL_VENV_ROOT/ticketweb-authsystem-mk-db-installer > /tmp/authsystem-installer.sh
+ticketweb-authsystem-mk-db-installer > /tmp/authsystem-installer.sh
 ```
 
 After running this you will have created the script called _/tmp/authsystem-db-schema-installer.sh_. 
 
-### Run the schema installer
+### Deactivate the virtual environment
+
+```
+deactivate
+```
+
+
+### Run the db schema installer
 
 You have to run this script on whichever system your db resides. If it's on a remote system, you will have to copy it over first. If it's on the same system as your development environment, the command will then be as follows:
 
