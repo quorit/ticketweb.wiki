@@ -4,7 +4,11 @@ To deploy the auth system for development purposes, you can follow these steps:
 Setting-up-the-development-environment
 If haven't done so already, make sure that the development environment is prepared. Instructions on how to do that are [here](Setting-up-the-development-environment)
 
-### install the python dependencies
+### Activate the virtual environment
+
+source "TICKETWEB_DEVEL_VENV_ROOT/bin/activate"
+
+### install the python dependencies in the virtual environment
 ```bash
 pip install cryptography
 pip install falcon
@@ -21,10 +25,6 @@ pip install requests-toolbelt
 ```bash
 ticketweb-devel-install-pymod-authsystem
 ```
-
-### Activate the virtual environment
-
-source "TICKETWEB_DEVEL_VENV_ROOT/bin/activate"
 
 ### Run the auth system installer
 
