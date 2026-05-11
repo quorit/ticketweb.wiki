@@ -81,18 +81,23 @@ bash /tmp/authsystem-db-schema-installer.sh <db_name>
 
 The file has instructions inside of it.
 
-### Run the server in development mode
-
-First open a new terminal window, and then inside the new window run the following command
+### Enable the systemd authsystem server service.
 
 ```bash
-ticketweb-devel-authsystem-api-serve
+systemctl enable ticketweb-authsystem-server@<build_id>.service
 ```
 
-### Run the prune sessions log-monitoring script:
+<build_id> is the build id that you chose when you created your Python virtual environment.
 
-To do this you should first open a new terminal. In the new terminal run this command:
+### Enable the systemd authsystem prune sessions timer.
 
+```bash
+systemctl enable ticketweb-authsystem-prunesessions@<build_id>.timer
 ```
-ticketweb-devel-authsystem-prunesessions-job
+
+### start the systemd authsystem server service.
+
+```bash
+systemctl start ticketweb-authsystem-server@<build_id>.service
 ```
+
