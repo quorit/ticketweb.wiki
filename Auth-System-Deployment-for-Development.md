@@ -4,6 +4,17 @@ To deploy the auth system for development purposes, you can follow these steps:
 Setting-up-the-development-environment
 If haven't done so already, make sure that the development environment is prepared. Instructions on how to do that are [here](Setting-up-the-development-environment)
 
+### install the python dependencies
+```bash
+pip install cryptography
+pip install falcon
+pip install gunicorn
+pip install json5
+pip install pschopg2
+pip install pyjson5
+pip install pyJWT
+pip install requests
+pip install requests-toolbelt
 
 ### install the python module
 
