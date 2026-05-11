@@ -46,8 +46,7 @@ ticketweb-devel-install-pymod-authsystem
 
 ```
 source <venv_root>/bin/activate
-
-
+```
 
 ### Run the auth system installer
 
@@ -58,8 +57,14 @@ ticketweb-authsystem-install
 
 ### Create the database schema installer.
 
+```bash
+ticketweb-authsystem-mk-db-installer > /tmp/authsystem-installer.sh
 ```
-$TICKETWEB_DEVEL_VENV_ROOT/ticketweb-authsystem-mk-db-installer > /tmp/authsystem-installer.sh
+
+### Deactivate the virtual environemtn
+
+```bash
+deactivate
 ```
 
 After running this you will have created the script called _/tmp/authsystem-db-schema-installer.sh_. 
@@ -72,7 +77,7 @@ You have to run this script on whichever system your db resides. If it's on a re
 bash /tmp/authsystem-db-schema-installer.sh <db_name>
 ```
 
-### Edit the front and back end configuration file, _\<build root path\>/etc/loginportal/config.json5_
+### Edit the configuration file, _\<build root path\>/etc/authsystem/config.json5_
 
 The file has instructions inside of it.
 
