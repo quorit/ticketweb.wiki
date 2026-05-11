@@ -61,7 +61,7 @@ ticketweb-authsystem-install
 ticketweb-authsystem-mk-db-installer > /tmp/authsystem-installer.sh
 ```
 
-### Deactivate the virtual environemtn
+### Deactivate the virtual environent
 
 ```bash
 deactivate
