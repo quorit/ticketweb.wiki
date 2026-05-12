@@ -39,18 +39,18 @@ pip install requests-toolbelt
 pip install /tmp/ticketweb_apps_ithelp_waltonm-<version_code>-py3-none-any.whl
 
 
-### Run the login portal installer
+### Run the app installer
 
 ```bash
-ticketweb-loginportal-install
+ticketweb-apps-ithelp-install
 ```
 
 ### Edit the configuration files
 
 There are two configuration files, one for the front end and one for the back end. You will need to edit both. The two files are, respectively:
 
-  1. <build root path\>/etc/loginportal/frontend-config.json5
-  2. <build root path\>/etc/loginportal/server-config.json5
+  1. <build root path\>/etc/apps/ithelp/frontend-config.json5
+  2. <build root path\>/etc/apps/ithelp/server-config.json5
 
 The files both have instructions inside of them.
 
@@ -58,7 +58,7 @@ The files both have instructions inside of them.
 ### Build the front end.
 
 ```bash
-ticketweb-loginportal-frontend-servebuild
+ticketweb-apps-ithelp-frontend-servebuild
 ```
 
 ### Deactivate the virtual environment
@@ -66,18 +66,16 @@ ticketweb-loginportal-frontend-servebuild
 deactivate
 ```
 
-
-
-### Enable the systemd login portal backend server service.
+### Enable the systemd IT help app backend server service.
 
 ```bash
-systemctl enable ticketweb-loginportal-server@<build_id>.service
+systemctl enable ticketweb-apps-ithelp-server@<build_id>.service
 ```
 
 <build_id> is the build id that you chose when you created your Python virtual environment.
 
 
-### start the systemd loginportal backend server service.
+### start the systemd IT help app backend server service.
 
 ```bash
 systemctl start ticketweb-loginportal-server@<build_id>.service
@@ -88,7 +86,7 @@ systemctl start ticketweb-loginportal-server@<build_id>.service
 
    1. Generage the example fragment
       ```bash
-      ticketweb-loginportal-gen-apache-config-fragment
+      ticketweb-apps-ithelp-gen-apache-config-fragment
       ```
    2. Examine the fragment and use it as a guide for modifying your apache configuration.
 
