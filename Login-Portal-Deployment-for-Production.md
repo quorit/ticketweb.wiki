@@ -38,9 +38,6 @@ pip install requests-toolbelt
 
 pip install /tmp/ticketweb_loginportal_server_waltonm-<version_code>-py3-none-any.whl
 
-```bash
-ticketweb-devel-install-pymod-loginportal
-```
 
 ### Run the login portal installer
 
