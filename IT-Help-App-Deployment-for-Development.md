@@ -4,6 +4,11 @@ To deploy the IT Help App in development mode, you can follow these steps:
 Setting-up-the-development-environment
 If haven't done so already, make sure that the development environment is prepared. Instructions on how to do that are [here](Setting-up-the-development-environment)
 
+
+### Ensure that the auth system is instaled
+If you have not already deployed the auth system, you should deploy it now. You can deploy it in either production mode or development mode. In general, it probably makes sense to deploy it in development mode since you may wish to make changes to the auth system when you develop the apps. (For instance you may want to extend the auth system to check that a user belongs to certain active directory groups before giving out certain tokens). Instructions for deploying the auth system are found [here](Auth-System-Deployment)
+
+
 ### Activate the virtual environment
 
 source "$TICKETWEB_DEVEL_VENV_ROOT/bin/activate"
