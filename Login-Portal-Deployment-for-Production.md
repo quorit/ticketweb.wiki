@@ -66,14 +66,25 @@ systemctl enable ticketweb-loginportal-server@<build_id>.service
 
 <build_id> is the build id that you chose when you created your Python virtual environment.
 
+
+### Build the front end.
+
+```bash
+ticketweb-loginportal-frontend-servebuild
+```
+
+### Deactivate the virtual environment
+```bash
+deactivate
+```
+
+
+
 ### start the systemd authsystem server service.
 
 ```bash
 systemctl start ticketweb-authsystem-server@<build_id>.service
 ```
-
-### Build the front end.
-
 
 
 ### Modify your web server configuration
