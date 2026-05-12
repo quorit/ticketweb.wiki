@@ -17,7 +17,7 @@ To set up the Python virtual environment follow these steps:
     ```
   * Create the python virtual environment using the Python version of your choice. (Version 3.14.3 is an acceptable choice for the time being).
   ```bash
-  PENV_ROOT=<pyenv_root>/versions/<python_version>/bin/python -m venv <venv_root>
+  PYENV_ROOT=<pyenv_root>/versions/<python_version>/bin/python -m venv <venv_root>
   ```
   
   * Create the .env file in the root of your python virtual environment. This file should set the following two environment variables:
