@@ -39,8 +39,8 @@ ticketweb-apps-ithelp-install
 
 There are two configuration files, one for the front end and one for the back end. You will need to edit both. The two files are, respectively:
 
-  1. <build root path\>/etc/apps/loginportal/frontend-config.json5
-  2. <build root path\>/etc/apps/loginportal/server-config.json5
+  1. <build root path\>/etc/apps/ithelp/frontend-config.json5
+  2. <build root path\>/etc/apps/ithelp/server-config.json5
 
 The files both have instructions inside of them.
 
