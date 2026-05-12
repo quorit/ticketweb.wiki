@@ -24,8 +24,8 @@ The following is a list of links to pages with instructions for installing each 
  * [Auth system](Auth-System-Deployment)
  * [Mock login portal](Mock-Login-Portal-Deployment) (for use with development)
  * Applications
-      * It Help
-      * Reporting
+      * [It Help](IT-Help-App-Deployment)
+      * [Reporting](Reporting-App-Deployment)
 
 
 
