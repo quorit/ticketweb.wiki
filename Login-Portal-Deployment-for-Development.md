@@ -53,13 +53,15 @@ deactivate
 
 ### Run the back-end server in development mode
 
-First open a new terminal window, and then inside the new window run the following command
+Open a new terminal window, and then inside the new window run the following command:
 
 ```bash
 ticketweb-devel-loginportal-api-serve
 ```
 
 ### Build the front end and run the front end development server.
+
+Open a new terminal window, and then inside the new window, run the following command:
 
 ```bash
 ticketweb-devel-loginportal-frontend-serve
