@@ -41,7 +41,7 @@ To set up the Python virtual environment follow these steps:
     ```bash
     mkdir "$TICKETWEB_DEVEL_VENV_ROOT"
     ```
-  * Decide if you want to use _pyenv_ with your virtual environment. You can use _pyenv_ to fix the version of python inside your virtual environment. If you do this, your you will insulate your development environment against certain system upgrades (i.e. system upgrades that upgrade the system version of python). However it may be to your benefit not to do this, because the system version of Python will always be very up to date, and by *not* using _pyenv_ you will force you to always work with an up to date version of python when developing. How to set up and use _pyenv_ is outside the scope of this document.
+  * Decide if you want to use _pyenv_ with your virtual environment. You can use _pyenv_ to fix the version of python inside your virtual environment. If you do this, your you will insulate your development environment against certain system upgrades (i.e. system upgrades that upgrade the system version of python). However it may be to your benefit not to do this, because the system version of Python will always be very up to date, and by *not* using _pyenv_ you will force you to always work with an up to date version of python when developing. How to set up and use _pyenv_ is outside the scope of this document. Note that when the system version of Python is upgraded, all virtual environments not employing _pyenv_ have to be recreated.
 
   * Create the python virtual environment
   ```bash
