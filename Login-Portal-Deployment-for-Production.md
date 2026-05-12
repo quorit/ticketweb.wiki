@@ -80,7 +80,7 @@ systemctl enable ticketweb-loginportal-server@<build_id>.service
 <build_id> is the build id that you chose when you created your Python virtual environment.
 
 
-### start the systemd loginportal server service.
+### start the systemd loginportal backend server service.
 
 ```bash
 systemctl start ticketweb-loginportal-server@<build_id>.service
