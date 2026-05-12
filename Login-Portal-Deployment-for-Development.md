@@ -29,11 +29,20 @@ ticketweb-devel-install-pymod-loginportal
 ### Run the login portal installer
 
 ```bash
-ticketweb-authsystem-install
+ticketweb-loginportal-install
 ```
 
 
-After running this you will have created the script called _/tmp/authsystem-db-schema-installer.sh_. 
+
+
+### Edit the configuration files
+
+There are two configuration files, one for the front end and one for the back end. You will need to edit both. The two files are, respectively:
+
+  1. <build root path\>/etc/loginportal/frontend-config.json5
+  2. <build root path\>/etc/loginportal/server-config.json5
+
+The files both have instructions inside of them.
 
 ### Deactivate the virtual environment
 
@@ -42,30 +51,16 @@ deactivate
 ```
 
 
-### Run the db schema installer
-
-You have to run this script on whichever system your db resides. If it's on a remote system, you will have to copy it over first. If it's on the same system as your development environment, the command will then be as follows:
-
-```bash
-bash /tmp/authsystem-db-schema-installer.sh <db_name>
-```
-
-### Edit the configuration file, _\<build root path\>/etc/authsystem/config.json5_
-
-The file has instructions inside of it.
-
-### Run the server in development mode
+### Run the back-end server in development mode
 
 First open a new terminal window, and then inside the new window run the following command
 
 ```bash
-ticketweb-devel-authsystem-api-serve
+ticketweb-devel-loginportal-api-serve
 ```
 
-### Run the prune sessions log-monitoring script:
+### Build the front end and run the front end development server.
 
-To do this you should first open a new terminal. In the new terminal run this command:
-
-```
-ticketweb-devel-authsystem-prunesessions-job
+```bash
+ticketweb-devel-loginportal-frontend-serve
 ```
