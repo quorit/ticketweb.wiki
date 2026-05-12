@@ -22,7 +22,7 @@ When deploying in production mode, you may wish to have multiple environments. F
 The following is a list of links to pages with instructions for installing each of the components:
 
  * [Auth system](Auth-System-Deployment)
- * Mock login portal (for use with development)
+ * [Mock login portal](Mock-Login-Portal) (for use with development)
  * Applications
 
 
