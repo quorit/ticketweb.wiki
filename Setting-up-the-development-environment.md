@@ -27,7 +27,7 @@ To set up the repo dir follow these steps:
 
   * Make sure that the repo dir exists.
     ```
-    mkdir "$TICKETWEB_REPO_ROOT"
+    mkdir -p "$TICKETWEB_REPO_ROOT"
     ```
   * Clone the ticketweb repo into the directory.
     ```
