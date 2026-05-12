@@ -58,15 +58,6 @@ There are two configuration files, one for the front end and one for the back en
 The files both have instructions inside of them.
 
 
-### Enable the systemd login portal backend server service.
-
-```bash
-systemctl enable ticketweb-loginportal-server@<build_id>.service
-```
-
-<build_id> is the build id that you chose when you created your Python virtual environment.
-
-
 ### Build the front end.
 
 ```bash
@@ -80,10 +71,19 @@ deactivate
 
 
 
-### start the systemd authsystem server service.
+### Enable the systemd login portal backend server service.
 
 ```bash
-systemctl start ticketweb-authsystem-server@<build_id>.service
+systemctl enable ticketweb-loginportal-server@<build_id>.service
+```
+
+<build_id> is the build id that you chose when you created your Python virtual environment.
+
+
+### start the systemd loginportal server service.
+
+```bash
+systemctl start ticketweb-loginportal-server@<build_id>.service
 ```
 
 
@@ -91,7 +91,7 @@ systemctl start ticketweb-authsystem-server@<build_id>.service
 
    1. Generage the example fragment
       ```bash
-      ticketweb-authsystem-gen-apache-config-fragment
+      ticketweb-loginportal-gen-apache-config-fragment
       ```
    2. Examine the fragment and use it as a guide for modifying your apache configuration.
 
