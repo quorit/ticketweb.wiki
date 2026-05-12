@@ -48,30 +48,33 @@ ticketweb-devel-install-pymod-loginportal
 ticketweb-loginportal-install
 ```
 
+### Edit the configuration files
 
-### Edit the configuration file, _\<build root path\>/etc/authsystem/config.json5_
+There are two configuration files, one for the front end and one for the back end. You will need to edit both. The two files are, respectively:
 
-The file has instructions inside of it.
+  1. <build root path\>/etc/loginportal/frontend-config.json5
+  2. <build root path\>/etc/loginportal/server-config.json5
 
-### Enable the systemd authsystem server service.
+The files both have instructions inside of them.
+
+
+### Enable the systemd login portal backend server service.
 
 ```bash
-systemctl enable ticketweb-authsystem-server@<build_id>.service
+systemctl enable ticketweb-loginportal-server@<build_id>.service
 ```
 
 <build_id> is the build id that you chose when you created your Python virtual environment.
-
-### Enable the systemd authsystem prune sessions timer.
-
-```bash
-systemctl enable ticketweb-authsystem-prunesessions@<build_id>.timer
-```
 
 ### start the systemd authsystem server service.
 
 ```bash
 systemctl start ticketweb-authsystem-server@<build_id>.service
 ```
+
+### Build the front end.
+
+
 
 ### Modify your web server configuration
 
