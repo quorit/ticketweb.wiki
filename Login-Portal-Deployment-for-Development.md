@@ -6,7 +6,7 @@ If haven't done so already, make sure that the development environment is prepar
 
 ### Activate the virtual environment
 
-source "TICKETWEB_DEVEL_VENV_ROOT/bin/activate"
+source "$TICKETWEB_DEVEL_VENV_ROOT/bin/activate"
 
 ### install the python dependencies in the virtual environment
 ```bash
