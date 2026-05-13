@@ -61,6 +61,13 @@ The file has instructions inside of it.
 
 ### Run the server in development mode
 
+
+### Reload local systemd unit files
+
+```bash
+systemctl --user daemon-reload
+```
+
 First open a new terminal window, and then inside the new window run the following command
 
 ```bash
