@@ -57,6 +57,8 @@ The files both have instructions inside of them.
 deactivate
 ```
 
+### Register the app with the auth system
+See [here](App-Registration) for instructions on how to do that.
 
 
 ### Run the back-end server in development mode
