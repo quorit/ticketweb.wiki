@@ -58,7 +58,7 @@ deactivate
 ```
 
 ### Register the app with the auth system
-See [here](App-Registration) for instructions on how to do that.
+See [here](App-Registration) for instructions on how to do that. When registering, the name of the app should be _ithelp_
 
 
 ### Run the back-end server in development mode
