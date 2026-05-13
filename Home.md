@@ -35,7 +35,11 @@ The following table shows you where the data is located.
 
 | Application | Deployment mode  | Location |
 | --          | ---              | ---      |
-| Reporting   | Development      |          |
-|             | Production       |          |
-| IT Help     | Development      |          |
-|             | Production       |          |
+| IT Help     | Development      | $TICKETWEB_REPO_ROOT/apps/ithelp/src/ticketweb_apps_ithelp/shared-data/init_data.json |         |
+|             | Production       | /var/lib/ticketweb/<build_id>/apps/ithelp/init_data.json         |
+| Reporting   | Development      | $TICKETWEB_REPO_ROOT/apps/ithelp/src/ticketweb_apps_reporting/shared-data/init_data.json |           |
+|             | Production       | /var/lib/ticketweb/<build_id>/apps/reporting/init_data.json         |
+
+In the above table, the meaning of _$TICKETWEB_REPO_ROOT_ is described [here](Setting-up-the-development-environment), and the meaning of <build_id> is describe [here](Setting-up-a-production-environment).
+
+If the deployment mode is "Development" you will be changing actual source code in local repository. If the deployment mode is "Production" you will only be changing installed data. When deploying in producton mode, upon reinstall (possibly because of an update), if the data files don't match, no overwrite will occur. Instead the new file will still be installed, but the suffix _.new_ will be appended to it. This is so you don't accidentally undo changes that you made to production data. 
