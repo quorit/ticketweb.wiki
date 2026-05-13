@@ -112,8 +112,6 @@ Note that although httpd servers besides Apache can be used, there are no script
 deactivate
 ```
 
-
-
 ### Restart your web server
 
 ```bash
