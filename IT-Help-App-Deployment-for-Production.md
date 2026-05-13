@@ -61,10 +61,11 @@ The files both have instructions inside of them.
 ticketweb-apps-ithelp-frontend-servebuild
 ```
 
-### Deactivate the virtual environment
-```bash
-deactivate
-```
+
+### Register the app with the auth system
+See [here](App-Registration) for instructions on how to do that.
+
+
 
 ### Enable the systemd IT help app backend server service.
 
@@ -78,7 +79,7 @@ systemctl enable ticketweb-apps-ithelp-server@<build_id>.service
 ### start the systemd IT help app backend server service.
 
 ```bash
-systemctl start ticketweb-loginportal-server@<build_id>.service
+systemctl start ticketweb-authsystem-server@<build_id>.service
 ```
 
 
@@ -91,6 +92,12 @@ systemctl start ticketweb-loginportal-server@<build_id>.service
    2. Examine the fragment and use it as a guide for modifying your apache configuration.
 
 Note that although httpd servers besides Apache can be used, there are no scripts available to generate configuration settings for them at present. If you want to use another server besides Apache, you will have to translate. 
+
+### Deactivate the virtual environment
+```bash
+deactivate
+```
+
 
 ### Restart your web server
 
