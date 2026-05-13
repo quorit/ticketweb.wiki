@@ -22,6 +22,12 @@ ticketweb-authsystem-register-app <app_name>
 deactivate
 ```
 
+### Restart the authsystem service
+
+```bash
+systemctl restart ticketweb-authsystem-server@<build_id>.service
+```
+
 ### Demote yourself back to being a standard user.
 ```bash
 exit
