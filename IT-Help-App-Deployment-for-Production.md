@@ -66,6 +66,10 @@ ticketweb-apps-ithelp-frontend-servebuild
 See [here](App-Registration) for instructions on how to do that.
 
 
+### Reload systemd unit files
+```bash
+systemd daemon-reload
+```
 
 ### Enable the systemd IT help app backend server service.
 
