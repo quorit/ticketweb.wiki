@@ -6,7 +6,7 @@ If you haven't done so already, make sure that a production environment is prepa
 
 
 ### Ensure that the auth system is installed and deployed
-If you have not already deployed the auth system, you should deploy it now. You can deploy it in either production mode or development mode. In general, it probably makes sense to deploy it in production mode since the app is being installed in production mode. Since the app is being deployed in production mode it can, theoretically, be deployed in a completely different Python virtual environment from the one the auth system is installed in.
+If you have not already deployed the auth system, you should deploy it now. You can deploy it in either production mode or development mode. In general, it probably makes sense to deploy it in production mode since the app is being installed in production mode. Since the app is being deployed in production mode it can, theoretically, be deployed in a completely different Python virtual environment from the one the auth system is installed in. How to deploy the auth system is described [here](Auth-System-Deployment).
 
 
 ### Fetch the python wheel from git hub
