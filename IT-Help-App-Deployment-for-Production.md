@@ -4,6 +4,11 @@ To deploy the IT Help App for development purposes, you can follow these steps:
 
 If you haven't done so already, make sure that a production environment is prepared. Instructions on how to do that are [here](Setting-up-a-production-environment)
 
+
+### Ensure that the auth system is installed and deployed
+If you have not already deployed the auth system, you should deploy it now. You can deploy it in either production mode or development mode. In general, it probably makes sense to deploy it in production mode since the app is being installed in production mode. Since the app is being deployed in production mode it can, theoretically, be deployed in a completely different Python virtual environment from the one the auth system is installed in.
+
+
 ### Fetch the python wheel from git hub
 
 ```bash
