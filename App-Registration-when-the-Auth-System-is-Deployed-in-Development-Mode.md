@@ -10,6 +10,9 @@ ticketweb-authsystem-register-app <app_name>
 
 ### Deactivate the Python virtual environment.
 
+```bash
+deactivate
+```
 ### Restart the auth system server (if you are running it at this time).
 
 If you are running the auth server, you should stop and restart it. In the terminal window in which it is running do the following:
@@ -19,10 +22,3 @@ If you are running the auth server, you should stop and restart it. In the termi
      ```bash
      ticketweb-devel-authsystem-api-server
      ```
-
-
-
-
-```bash
-deactivate
-```
