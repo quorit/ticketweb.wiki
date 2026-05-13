@@ -7,3 +7,9 @@ source "$TICKETWEB_DEVEL_VENV_ROOT/bin/activate"
 ```bash
 ticketweb-authsystem-register-app <app_name>
 ```
+
+### Deactivate the Python virtual environment.
+
+```bash
+deactivate
+```
