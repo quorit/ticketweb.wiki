@@ -28,3 +28,14 @@ The following is a list of links to pages with instructions for installing each 
       * [Reporting](Reporting-App-Deployment)
 
 ## Modifying application data
+
+The content of the applications is partly based on JSON data shared between the front ends and the back ends.
+
+The following table shows you where the data is located.
+
+| Application | Deployment mode  | Location |
+| --          | ---              | ---      |
+| Reporting   | Development      |          |
+|             | Production       |          |
+| IT Help     | Development      |          |
+|             | Production       |          |
