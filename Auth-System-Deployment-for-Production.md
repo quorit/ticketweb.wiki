@@ -27,7 +27,7 @@ pip install cryptography
 pip install falcon
 pip install gunicorn
 pip install json5
-pip install pschopg2
+pip install psycopg2
 pip install pyjson5
 pip install pyJWT
 pip install requests
