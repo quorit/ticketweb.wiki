@@ -73,7 +73,7 @@ See [here](App-Registration) for instructions on how to do that. When registerin
 
 ### Reload systemd unit files
 ```bash
-systemd daemon-reload
+systemctl daemon-reload
 ```
 
 ### Enable the systemd IT help app backend server service.
