@@ -87,7 +87,7 @@ systemctl enable ticketweb-apps-ithelp-server@<build_id>.service
 ### start the systemd IT help app backend server service.
 
 ```bash
-systemctl start ticketweb-authsystem-server@<build_id>.service
+systemctl start ticketweb-apps-reporting-server@<build_id>.service
 ```
 
 
