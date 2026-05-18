@@ -9,6 +9,10 @@ If you haven't done so already, make sure that a production environment is prepa
 If you have not already deployed the auth system, you should deploy it now. You can deploy it in either production mode or development mode. In general, it probably makes sense to deploy it in production mode since the app is being installed in production mode. Since the app is being deployed in production mode it can, theoretically, be deployed in a completely different Python virtual environment from the one the auth system is installed in. How to deploy the auth system is described [here](Auth-System-Deployment).
 
 
+### Install the Application Library
+When installing an application in production mode, you need to install the application library first. If you have not already installed the application library, instructions on how to do this are available [here](AppLib-Production-Installation)
+
+
 ### Fetch the python wheel from git hub
 
 ```bash
@@ -26,23 +30,18 @@ sudo -s
 source <venv_root>/bin/activate
 ```
 
-### install the python dependencies
+### install the remaining python dependencies
 ```bash
-pip install cryptography
-pip install falcon
-pip install gunicorn
 pip install json5
 pip install pschopg2
 pip install pyjson5
-pip install pyJWT
-pip install requests
-pip install requests-toolbelt
 ```
 
 ### install the python module in the Python virtual environment you created earlier
 
+```bash
 pip install /tmp/ticketweb_apps_reporting_waltonm-<version_code>-py3-none-any.whl
-
+```
 
 ### Run the app installer
 
@@ -54,8 +53,8 @@ ticketweb-apps-reporting-install
 
 There are two configuration files, one for the front end and one for the back end. You will need to edit both. The two files are, respectively:
 
-  1. <build root path\>/etc/apps/ithelp/frontend-config.json5
-  2. <build root path\>/etc/apps/ithelp/server-config.json5
+  1. <build root path\>/etc/apps/reporting/frontend-config.json5
+  2. <build root path\>/etc/apps/reporting/server-config.json5
 
 The files both have instructions inside of them.
 
@@ -73,10 +72,10 @@ See [here](App-Registration) for instructions on how to do that. When registerin
 
 ### Reload systemd unit files
 ```bash
-systemd daemon-reload
+systemctl daemon-reload
 ```
 
-### Enable the systemd reporting app backend server service.
+### Enable the systemd IT help app backend server service.
 
 ```bash
 systemctl enable ticketweb-apps-reporting-server@<build_id>.service
@@ -85,10 +84,10 @@ systemctl enable ticketweb-apps-reporting-server@<build_id>.service
 <build_id> is the build id that you chose when you created your Python virtual environment.
 
 
-### start the systemd reporting app backend server service.
+### start the systemd Reporting app backend server service.
 
 ```bash
-systemctl start ticketweb-authsystem-server@<build_id>.service
+systemctl start ticketweb-apps-reporting-server@<build_id>.service
 ```
 
 
