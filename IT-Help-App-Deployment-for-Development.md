@@ -26,6 +26,7 @@ pip install pyjson5
 pip install pyJWT
 pip install requests
 pip install requests-toolbelt
+pip install pip-system-certs
 ```
 
 
