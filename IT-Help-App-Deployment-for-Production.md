@@ -37,6 +37,7 @@ pip install pyjson5
 pip install pyJWT
 pip install requests
 pip install requests-toolbelt
+pip install pip-system-certs
 ```
 
 ### install the python module in the Python virtual environment you created earlier
