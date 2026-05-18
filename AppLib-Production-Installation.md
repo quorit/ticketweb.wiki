@@ -9,7 +9,7 @@ wget https://github.com/quorit/ticketweb/releases/download/<version_code>/ticket
 ```bash
 sudo -s
 ```
-### Activate the virtual environment you will be using for you application install
+### Activate the virtual environment you will be using for your application install
 
 ```bash
 source <venv_root>/bin/activate
