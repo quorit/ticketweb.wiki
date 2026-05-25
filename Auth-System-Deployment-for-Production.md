@@ -21,19 +21,6 @@ sudo -s
 source <venv_root>/bin/activate
 ```
 
-### install the python dependencies in your deployment virtual environment.
-```bash
-pip install cryptography
-pip install falcon
-pip install gunicorn
-pip install json5
-pip install psycopg2
-pip install pyjson5
-pip install pyJWT
-pip install requests
-pip install requests-toolbelt
-
-
 ### install the python module in the Python virtual environment
 
 pip install /tmp/ticketweb_authsystem_server_waltonm-<version_code>-py3-none-any.whl
