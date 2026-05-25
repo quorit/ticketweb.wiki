@@ -32,6 +32,7 @@ Supposing that you wanted to add the _Junior Awards Officer_ position to the _St
    ```json
    "jun_awd_officer": []
    ```
+After you have completed the above steps, you are done. No server restarts are required, but you may have to wait five minutes because browsers sometimes cache this type of data and may not refresh it immediately.
 
 
 
