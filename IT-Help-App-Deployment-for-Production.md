@@ -1,6 +1,6 @@
 To deploy the IT Help App for development purposes, you can follow these steps:
 
-## Install NVM and node locally
+### Install NVM and node locally
 
 If you have not done so, you must install NVM (Node Version Manager) locally (i.e. not as root). Instructions for how to do that are [here](https://github.com/nvm-sh/nvm#installing-and-updating).
 
