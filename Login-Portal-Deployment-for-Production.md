@@ -28,18 +28,6 @@ sudo -s
 source <venv_root>/bin/activate
 ```
 
-### install the python dependencies
-```bash
-pip install cryptography
-pip install falcon
-pip install gunicorn
-pip install json5
-pip install pschopg2
-pip install pyjson5
-pip install pyJWT
-pip install requests
-pip install requests-toolbelt
-```
 
 ### install the python module in the Python virtual environment you created earlier
 
