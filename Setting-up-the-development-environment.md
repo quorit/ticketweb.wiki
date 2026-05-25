@@ -1,5 +1,11 @@
 The development environment can be on a remote computer (desktop or server), or it can be on a local desktop PC that you are logged into. In any case you will want a single development environment to work with, so if you use different desktops at different times, you can either designate one of them as your development machine, or make use of a server. If developing remotely, you will need to have ssh access to the development machine. On the development machine it's a good idea to have root privileges too, because generally only the root user can configure Postgresql and create new databases.
 
+## Installing NVM and node.
+You must install NVM (Node Version Manager) locally. Instructions for how to do that are [here](https://github.com/nvm-sh/nvm#installing-and-updating).
+
+You must also install node locally. *It is not a good idea to install node as root*, because node packages could potentially have trojan horses inside of them. For instructions on how to install node locally, set [here](https://github.com/nvm-sh/nvm#installing-and-updating).
+
+
 ## Creating the development directories.
 
 Three directores are needed for development of ticketweb components:
