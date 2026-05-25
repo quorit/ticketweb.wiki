@@ -30,13 +30,6 @@ sudo -s
 source <venv_root>/bin/activate
 ```
 
-### install the remaining python dependencies
-```bash
-pip install json5
-pip install pschopg2
-pip install pyjson5
-```
-
 ### install the python module in the Python virtual environment you created earlier
 
 ```bash
