@@ -58,12 +58,13 @@ There are two configuration files, one for the front end and one for the back en
 
 The files both have instructions inside of them.
 
-
 ### Build the front end.
 
 ```bash
-ticketweb-apps-reporting-frontend-servebuild
+ticketweb-loginportal-frontend-servebuild --non-root-user <your-user-id>
 ```
+Here _<your-user-id>_ refers to your local user id (e.g. waltonm or liebanam). Your user id is needed because the command needs a non-system account for running node commands in. This is why you were told to install nmv and node earlier on in these instructions.
+
 
 
 ### Register the app with the auth system
