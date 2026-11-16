@@ -6,8 +6,9 @@ If haven't done so already, make sure that the development environment is prepar
 
 ### Activate the virtual environment
 
+```bash
 source "$TICKETWEB_DEVEL_VENV_ROOT/bin/activate"
-
+```
 
 ### install the python module
 
