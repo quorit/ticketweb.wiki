@@ -13,8 +13,9 @@ If you have not already deployed the mock login portal, then you may wish to dep
 
 ### Activate the virtual environment
 
+```bash
 source "$TICKETWEB_DEVEL_VENV_ROOT/bin/activate"
-
+```
 
 
 ### install the python module
