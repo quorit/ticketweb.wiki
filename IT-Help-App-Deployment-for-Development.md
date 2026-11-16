@@ -15,20 +15,6 @@ If you have not already deployed the mock login portal, then you may wish to dep
 
 source "$TICKETWEB_DEVEL_VENV_ROOT/bin/activate"
 
-### install the python dependencies in the virtual environment
-```bash
-pip install cryptography
-pip install falcon
-pip install gunicorn
-pip install json5
-pip install pschopg2
-pip install pyjson5
-pip install pyJWT
-pip install requests
-pip install requests-toolbelt
-pip install pip-system-certs
-```
-
 
 ### install the python module
 
