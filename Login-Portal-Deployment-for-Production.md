@@ -31,8 +31,9 @@ source <venv_root>/bin/activate
 
 ### install the python module in the Python virtual environment you created earlier
 
+```bash
 pip install /tmp/ticketweb_loginportal_server_waltonm-<version_code>-py3-none-any.whl
-
+```
 
 ### Run the login portal installer
 
