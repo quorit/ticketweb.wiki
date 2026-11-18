@@ -42,7 +42,7 @@ Every so often, when developing, you will want to create a production release. T
    ```
 4. Build all of the wheels
    ```bash
-   ticketweb_build_all_wheels /tmp/new_wheels
+   ticketweb-build-all-wheels /tmp/new_wheels
    ```
 5. In your broswer nagivate to the _releases_ page on github. The exact page is [https://github.com/quorit/ticketweb/releases](https://github.com/quorit/ticketweb/releases).
 6. Click on the _Draft a new release_ button.
