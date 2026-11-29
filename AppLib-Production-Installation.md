@@ -27,5 +27,5 @@ deactivate
 
 ### demote yourself from root
 ```bash
-deactivate
+exit
 ```
